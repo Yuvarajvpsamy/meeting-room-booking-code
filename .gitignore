@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+*.user
+
+# Node (frontend has its own .gitignore too, this is a safety net at root)
+node_modules/
+dist/
+.angular/
+
+# OS / editor
+.vs/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,41 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Project type: internal web app, combining Backend/API and UI variants (ASP.NET Core Web API + Angular).
+  Wiki: ../meeting-room-booking-wiki (read wiki/index.md first for product context).
+  Source hierarchy for requirements: recorded decision (wiki/decisions/register.md) > stakeholder
+  transcript (raw/meetings/) > business brief (raw/documents/) > generated wiki content (never a
+  source of facts on its own).
+  Backend targets net11.0 (only SDK installed locally; no net8.0 runtime present).
+  Test stack: xUnit in backend-tests/ (sibling of backend/, not nested inside it); Vitest
+  (Angular 22 CLI default) for frontend unit tests; Playwright for e2e in a top-level e2e/.
+  This is a solo assessment exercise: human gates are self-review by the one user running this
+  repo, not a multi-person SME review.
+
+rules:
+  proposal:
+    - End with the risk tier (low / medium / high) and "## References Consulted" naming the wiki
+      pages and sections read, or "not consulted — no relevant section".
+    - State security impact: auth, data exposure, new dependencies, or "none".
+    - Every requirement referenced must map to wiki/requirements/functional-spec.md or a row in
+      wiki/decisions/register.md — never invent scope. Anything else is an open question.
+  specs:
+    - Every requirement has at least one Given/When/Then scenario.
+  design:
+    - Include endpoint and downstream-call contract tables for API changes.
+  tasks:
+    - Pair each scenario with a test task: xUnit (backend), Vitest (frontend), or Playwright
+      (end-to-end).
+
+operations:
+  apply:
+    guidance:
+      - Write one test per spec scenario before/alongside the implementation; run it and fix it
+        before marking the task done.
+      - Validate input server-side; use parameterized queries only; no secrets in code or config
+        committed to git.
+  archive:
+    guidance:
+      - Reconcile the change folder with what actually shipped (renamed fields, changed defaults,
+        scope added or dropped) before promoting specs to openspec/specs/.
