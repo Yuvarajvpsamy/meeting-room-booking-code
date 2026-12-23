@@ -17,13 +17,13 @@
 
 ## 4. Frontend: availability check
 
-- [ ] 4.1 Extend `RoomsService` with `checkAvailability(roomId, date, startTime, endTime)` calling the new endpoint; add Vitest test with a mocked HTTP response for both the available and conflicting cases
-- [ ] 4.2 Add an availability-check section to `RoomDetailComponent` (date + start/end time inputs, "Check availability" button, result message showing available/unavailable and the conflicting time range when applicable); add Vitest test asserting both outcomes render
-- [ ] 4.3 Surface the validator's `400` message (working hours / slot alignment / advance window / past date) as a user-facing error in the availability-check section, not a generic failure message; add Vitest test for this case
+- [x] 4.1 Extend `RoomsService` with `checkAvailability(roomId, date, startTime, endTime)` calling the new endpoint; add Vitest test with a mocked HTTP response for both the available and conflicting cases
+- [x] 4.2 Add an availability-check section to `RoomDetailComponent` (date + start/end time inputs, "Check availability" button, result message showing available/unavailable and the conflicting time range when applicable); add Vitest test asserting both outcomes render
+- [x] 4.3 Surface the validator's `400` message (working hours / slot alignment / advance window / past date) as a user-facing error in the availability-check section, not a generic failure message; add Vitest test for this case
 
 ## 5. End-to-end verification
 
-- [ ] 5.1 Extend the Playwright e2e suite (tagged `room-availability`) with a test that: opens a room's detail page → checks an available window (expect "available") → books nothing (no booking-create yet) → checks a window that would require seeding a conflicting booking directly via the API or test setup, and confirms the conflict message appears
+- [x] 5.1 Extend the Playwright e2e suite (tagged `room-availability`) with a test that: opens a room's detail page → checks an available window (expect "available") → books nothing (no booking-create yet) → checks a window that would require seeding a conflicting booking directly via the API or test setup, and confirms the conflict message appears
 
 ## Workflow follow-up
 

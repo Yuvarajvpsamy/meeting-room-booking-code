@@ -64,4 +64,88 @@ describe('RoomDetailComponent', () => {
     expect(text).not.toContain('404');
     expect(text).not.toContain('HttpErrorResponse');
   });
+
+  it('shows an available message when the checked window is free', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = fixture.componentInstance as unknown as {
+      availabilityDate: { set: (v: string) => void };
+      availabilityStartTime: { set: (v: string) => void };
+      availabilityEndTime: { set: (v: string) => void };
+      checkAvailability: () => void;
+    };
+    component.availabilityDate.set('2026-01-10');
+    component.availabilityStartTime.set('09:00');
+    component.availabilityEndTime.set('10:00');
+    component.checkAvailability();
+
+    httpMock.expectOne((r) => r.url === '/api/rooms/R001/availability').flush({ isAvailable: true, conflict: null });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('available for the selected time');
+  });
+
+  it('shows the conflicting time range when the checked window is unavailable', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = fixture.componentInstance as unknown as {
+      availabilityDate: { set: (v: string) => void };
+      availabilityStartTime: { set: (v: string) => void };
+      availabilityEndTime: { set: (v: string) => void };
+      checkAvailability: () => void;
+    };
+    component.availabilityDate.set('2026-01-10');
+    component.availabilityStartTime.set('09:30');
+    component.availabilityEndTime.set('10:30');
+    component.checkAvailability();
+
+    httpMock.expectOne((r) => r.url === '/api/rooms/R001/availability').flush({
+      isAvailable: false,
+      conflict: { startTime: '2026-01-10T09:00:00', endTime: '2026-01-10T10:00:00' },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Not available');
+    expect(text).toContain('2026-01-10T09:00:00');
+  });
+
+  it('surfaces the backend validation message as a user-facing error', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = fixture.componentInstance as unknown as {
+      availabilityDate: { set: (v: string) => void };
+      availabilityStartTime: { set: (v: string) => void };
+      availabilityEndTime: { set: (v: string) => void };
+      checkAvailability: () => void;
+    };
+    component.availabilityDate.set('2026-01-10');
+    component.availabilityStartTime.set('06:00');
+    component.availabilityEndTime.set('07:00');
+    component.checkAvailability();
+
+    httpMock
+      .expectOne((r) => r.url === '/api/rooms/R001/availability')
+      .flush('Requested time must be within working hours (08:00–20:00).', { status: 400, statusText: 'Bad Request' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('working hours');
+  });
 });

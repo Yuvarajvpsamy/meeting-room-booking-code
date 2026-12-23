@@ -14,6 +14,40 @@
       <dt>Facilities</dt>
       <dd>{{ r.facilities.length > 0 ? r.facilities.join(', ') : 'None listed' }}</dd>
     </dl>
+
+    <section class="availability-check">
+      <h2>Check availability</h2>
+      <form (ngSubmit)="checkAvailability()">
+        <label>
+          Date
+          <input type="date" name="date" [(ngModel)]="availabilityDate" required />
+        </label>
+        <label>
+          Start time
+          <input type="time" name="startTime" [(ngModel)]="availabilityStartTime" required />
+        </label>
+        <label>
+          End time
+          <input type="time" name="endTime" [(ngModel)]="availabilityEndTime" required />
+        </label>
+        <button type="submit">Check availability</button>
+      </form>
+
+      @if (availabilityChecking()) {
+        <p>Checking…</p>
+      } @else if (availabilityError(); as error) {
+        <p class="availability-error">{{ error }}</p>
+      } @else if (availabilityResult(); as result) {
+        @if (result.isAvailable) {
+          <p class="available">This room is available for the selected time.</p>
+        } @else {
+          <p class="unavailable">
+            Not available — it conflicts with a booking from {{ result.conflict!.startTime }} to {{ result.conflict!.endTime }}.
+          </p>
+        }
+      }
+    </section>
+
     <a routerLink="/rooms">Back to room list</a>
   }
 </section>

@@ -51,4 +51,28 @@ describe('RoomsService', () => {
     const req = httpMock.expectOne('/api/rooms/R001');
     req.flush(sampleRooms[0]);
   });
+
+  it('sends date, startTime and endTime as query params when checking availability', () => {
+    service.checkAvailability('R001', '2026-01-10', '09:00', '10:00').subscribe((result) => {
+      expect(result.isAvailable).toBe(true);
+    });
+
+    const req = httpMock.expectOne((r) => r.url === '/api/rooms/R001/availability');
+    expect(req.request.params.get('date')).toBe('2026-01-10');
+    expect(req.request.params.get('startTime')).toBe('09:00');
+    expect(req.request.params.get('endTime')).toBe('10:00');
+    req.flush({ isAvailable: true, conflict: null });
+  });
+
+  it('surfaces the backend validation message on a 400 response', () => {
+    let caught: Error | undefined;
+    service.checkAvailability('R001', '2026-01-10', '06:00', '07:00').subscribe({
+      error: (err) => (caught = err),
+    });
+
+    const req = httpMock.expectOne((r) => r.url === '/api/rooms/R001/availability');
+    req.flush('Requested time must be within working hours (08:00–20:00).', { status: 400, statusText: 'Bad Request' });
+
+    expect(caught?.message).toContain('working hours');
+  });
 });

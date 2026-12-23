@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Room, RoomFilter } from './room.model';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { Observable, catchError, throwError } from 'rxjs';
+import { AvailabilityResult, Room, RoomFilter } from './room.model';
 
 @Injectable({ providedIn: 'root' })
 export class RoomsService {
@@ -21,5 +21,15 @@ export class RoomsService {
 
   getRoomDetail(roomId: string): Observable<Room> {
     return this.http.get<Room>(`${this.baseUrl}/${roomId}`);
+  }
+
+  checkAvailability(roomId: string, date: string, startTime: string, endTime: string): Observable<AvailabilityResult> {
+    const params = new HttpParams().set('date', date).set('startTime', startTime).set('endTime', endTime);
+    return this.http.get<AvailabilityResult>(`${this.baseUrl}/${roomId}/availability`, { params }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const message = typeof err.error === 'string' ? err.error : 'Unable to check availability.';
+        return throwError(() => new Error(message));
+      }),
+    );
   }
 }
