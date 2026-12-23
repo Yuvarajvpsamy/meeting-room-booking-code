@@ -1,7 +1,10 @@
-<section class="my-bookings">
-  <h1>My Bookings</h1>
+<section class="my-bookings page">
+  <div class="page-head">
+    <h1>My Bookings</h1>
+    <p class="page-head__subtitle">Look up the bookings tied to your email, and cancel any you no longer need.</p>
+  </div>
 
-  <form (ngSubmit)="loadBookings()" novalidate>
+  <form class="toolbar" (ngSubmit)="loadBookings()" novalidate>
     <label>
       Your email
       <input type="email" name="email" [(ngModel)]="email" required />
@@ -19,9 +22,12 @@
     } @else {
       <ul class="bookings">
         @for (b of bookings(); track b.id) {
-          <li>
-            <strong>{{ b.roomName }}</strong> ({{ b.location }}) — {{ b.startTime }} to {{ b.endTime }} —
-            {{ b.purpose }}
+          <li class="booking-card">
+            <div class="booking-card__info">
+              <strong class="booking-card__room">{{ b.roomName }}</strong>
+              <span class="booking-card__meta">{{ b.location }} · {{ b.startTime }} to {{ b.endTime }}</span>
+              <span class="booking-card__purpose">{{ b.purpose }}</span>
+            </div>
             @if (pendingCancelId() === b.id) {
               <span class="confirm-cancel">
                 Cancel this booking?
@@ -29,7 +35,7 @@
                 <button type="button" (click)="cancelCancel()">No</button>
               </span>
             } @else {
-              <button type="button" (click)="requestCancel(b.id)">Cancel</button>
+              <button type="button" class="booking-card__cancel" (click)="requestCancel(b.id)">Cancel</button>
             }
           </li>
         }

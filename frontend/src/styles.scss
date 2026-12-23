@@ -1,1 +1,356 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global design system for the Meeting Room Booking app. */
+
+:root {
+  --color-bg: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fc;
+  --color-border: #e3e6ee;
+  --color-text: #1c2030;
+  --color-text-muted: #6b7280;
+  --color-text-faint: #9299a8;
+
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: #eef2ff;
+
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7e8c6;
+  --color-success-text: #067a4e;
+
+  --color-error-bg: #fef2f2;
+  --color-error-border: #f3b4b4;
+  --color-error-text: #b42318;
+
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #f6dd8a;
+  --color-warning-text: #92610a;
+
+  /* Accent palette — used to add color variety across room cards, badges and section headers. */
+  --accent-violet: #7c3aed;
+  --accent-violet-soft: #f1e9fe;
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #e0ebff;
+  --accent-teal: #0d9488;
+  --accent-teal-soft: #ccfbf1;
+  --accent-amber: #c2730a;
+  --accent-amber-soft: #fef1d6;
+  --accent-rose: #e11d48;
+  --accent-rose-soft: #ffe4e9;
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 24, 40, 0.06);
+  --shadow-md: 0 6px 16px rgba(20, 24, 40, 0.08);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15171f;
+    --color-surface: #1d1f2a;
+    --color-surface-muted: #23252f;
+    --color-border: #2e3140;
+    --color-text: #eceef4;
+    --color-text-muted: #a3a8b8;
+    --color-text-faint: #767c8c;
+
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b0fb;
+    --color-primary-contrast: #15171f;
+    --color-primary-soft: #262a42;
+
+    --color-success-bg: #0f2a20;
+    --color-success-border: #1f5c43;
+    --color-success-text: #6ee7ad;
+
+    --color-error-bg: #311515;
+    --color-error-border: #6b2a2a;
+    --color-error-text: #f5a3a3;
+
+    --color-warning-bg: #2e2510;
+    --color-warning-border: #6b5420;
+    --color-warning-text: #f0c868;
+
+    --accent-violet: #a78bfa;
+    --accent-violet-soft: #2b2342;
+    --accent-blue: #60a5fa;
+    --accent-blue-soft: #1c2b42;
+    --accent-teal: #2dd4bf;
+    --accent-teal-soft: #103531;
+    --accent-amber: #fbbf24;
+    --accent-amber-soft: #3a2d10;
+    --accent-rose: #fb7185;
+    --accent-rose-soft: #3a1620;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin: 0 0 0.2rem;
+}
+
+h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+  color: var(--color-text);
+}
+
+p {
+  margin: 0 0 0.6rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Forms */
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  min-width: 8.5rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--color-text-faint);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+input[type='number'] {
+  min-width: 5.5rem;
+}
+
+button {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.9rem;
+  transition:
+    background 0.15s ease,
+    transform 0.05s ease,
+    box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* A plain-text "No" / secondary action next to a primary button */
+button + button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+button + button:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+
+/* Status / alert messages — these class names are produced by the components;
+   styled globally so every page gets consistent, readable feedback banners. */
+
+.availability-error,
+.booking-error,
+.booking-conflict,
+.unavailable,
+.my-bookings-error,
+.cancel-error,
+.not-found {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error-text);
+  font-size: 0.88rem;
+}
+
+.available,
+.booking-confirmation {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+  font-size: 0.88rem;
+}
+
+.empty-state {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+/* Shared layout utilities used by component templates */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.page-head__subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 0.9rem 1.1rem;
+}
+
+.toolbar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 0.75rem 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Cycle a few accent colors across repeated badges so a list of facilities
+   reads as more than one flat color. */
+.badge:nth-of-type(5n+1) {
+  background: var(--accent-violet-soft);
+  color: var(--accent-violet);
+}
+
+.badge:nth-of-type(5n+2) {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.badge:nth-of-type(5n+3) {
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+}
+
+.badge:nth-of-type(5n+4) {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.badge:nth-of-type(5n+5) {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+}

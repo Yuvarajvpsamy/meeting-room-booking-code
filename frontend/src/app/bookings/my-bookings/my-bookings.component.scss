@@ -1,22 +1,82 @@
 .bookings {
   list-style: none;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 
-  li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #ddd;
+  /* Cycle an accent color per booking card for a touch of variety. */
+  li:nth-child(5n+1) .booking-card {
+    border-left: 3px solid var(--accent-violet);
+  }
+
+  li:nth-child(5n+2) .booking-card {
+    border-left: 3px solid var(--accent-blue);
+  }
+
+  li:nth-child(5n+3) .booking-card {
+    border-left: 3px solid var(--accent-teal);
+  }
+
+  li:nth-child(5n+4) .booking-card {
+    border-left: 3px solid var(--accent-amber);
+  }
+
+  li:nth-child(5n+5) .booking-card {
+    border-left: 3px solid var(--accent-rose);
   }
 }
 
+.booking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 0.7rem 1rem;
+  flex-wrap: wrap;
+}
+
+.booking-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.booking-card__room {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.booking-card__meta {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.booking-card__purpose {
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.booking-card__cancel {
+  background: var(--color-surface);
+  color: var(--color-error-text);
+  border-color: var(--color-error-border);
+}
+
+.booking-card__cancel:hover {
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+}
+
 .confirm-cancel {
-  margin-left: 0.5rem;
-}
-
-.empty-state {
-  color: #666;
-}
-
-.my-bookings-error,
-.cancel-error {
-  color: #a00;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }

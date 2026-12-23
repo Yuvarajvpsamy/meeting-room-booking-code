@@ -1,10 +1,17 @@
-<header>
-  <h1>Meeting Room Booking</h1>
-  <nav>
-    <a routerLink="/rooms">Rooms</a>
-    <a routerLink="/my-bookings">My Bookings</a>
-  </nav>
+<header class="site-header">
+  <div class="site-header__inner">
+    <h1>
+      <span class="site-header__mark">🗓️</span>
+      Meeting Room Booking
+    </h1>
+    <nav>
+      <a routerLink="/rooms" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: false }">Rooms</a>
+      <a routerLink="/my-bookings" routerLinkActive="is-active">My Bookings</a>
+    </nav>
+  </div>
 </header>
 <main>
-  <router-outlet />
+  <div class="container">
+    <router-outlet />
+  </div>
 </main>

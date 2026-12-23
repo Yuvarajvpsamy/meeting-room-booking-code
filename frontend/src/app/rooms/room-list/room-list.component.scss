@@ -1,20 +1,82 @@
 .filters {
-  display: flex;
-  gap: 1rem;
   align-items: flex-end;
-  margin-block: 1rem;
 }
 
 .rooms {
   list-style: none;
+  margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
 
   li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #ddd;
+    display: contents;
+  }
+
+  /* Cycle an accent color per room card so the grid reads with more variety. */
+  li:nth-child(5n+1) .room-card {
+    border-top: 3px solid var(--accent-violet);
+  }
+
+  li:nth-child(5n+2) .room-card {
+    border-top: 3px solid var(--accent-blue);
+  }
+
+  li:nth-child(5n+3) .room-card {
+    border-top: 3px solid var(--accent-teal);
+  }
+
+  li:nth-child(5n+4) .room-card {
+    border-top: 3px solid var(--accent-amber);
+  }
+
+  li:nth-child(5n+5) .room-card {
+    border-top: 3px solid var(--accent-rose);
   }
 }
 
-.empty-state {
-  color: #666;
+.room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 0.85rem 1rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.room-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.room-card__name {
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.room-card__meta {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.room-card__facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }

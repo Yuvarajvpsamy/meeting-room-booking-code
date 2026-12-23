@@ -1,14 +1,17 @@
-<section class="room-list">
-  <h1>Meeting Rooms</h1>
+<section class="room-list page">
+  <div class="page-head">
+    <h1>Meeting Rooms</h1>
+    <p class="page-head__subtitle">Browse available rooms, filter by floor or headcount, and check them out.</p>
+  </div>
 
-  <form class="filters" (ngSubmit)="applyFilters()">
+  <form class="filters toolbar" (ngSubmit)="applyFilters()">
     <label>
       Location
       <input type="text" name="location" [(ngModel)]="locationFilter" placeholder="e.g. Floor 1" />
     </label>
     <label>
       Minimum capacity
-      <input type="number" name="minCapacity" [(ngModel)]="minCapacityFilter" min="1" />
+      <input type="number" name="minCapacity" [(ngModel)]="minCapacityFilter" min="1" placeholder="Any" />
     </label>
     <button type="submit">Search</button>
   </form>
@@ -21,10 +24,17 @@
     <ul class="rooms">
       @for (room of rooms(); track room.roomId) {
         <li>
-          <a [routerLink]="['/rooms', room.roomId]">
-            <strong>{{ room.roomName }}</strong> — {{ room.location }}, seats {{ room.capacity }}
+          <a [routerLink]="['/rooms', room.roomId]" class="room-card">
+            <div class="room-card__main">
+              <strong class="room-card__name">{{ room.roomName }}</strong>
+              <span class="room-card__meta">{{ room.location }} · seats {{ room.capacity }}</span>
+            </div>
             @if (room.facilities.length > 0) {
-              <span class="facilities">({{ room.facilities.join(', ') }})</span>
+              <div class="room-card__facilities">
+                @for (facility of room.facilities; track facility) {
+                  <span class="badge">{{ facility }}</span>
+                }
+              </div>
             }
           </a>
         </li>

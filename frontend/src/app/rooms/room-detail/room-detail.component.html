@@ -1,98 +1,110 @@
-<section class="room-detail">
+<section class="room-detail page">
   @if (loading()) {
     <p>Loading room…</p>
   } @else if (notFound()) {
-    <p class="not-found">We couldn't find that room. It may have been removed.</p>
-    <a routerLink="/rooms">Back to room list</a>
+    <div class="card">
+      <p class="not-found">We couldn't find that room. It may have been removed.</p>
+      <a routerLink="/rooms">← Back to room list</a>
+    </div>
   } @else if (room(); as r) {
-    <h1>{{ r.roomName }}</h1>
-    <dl>
-      <dt>Location</dt>
-      <dd>{{ r.location }}</dd>
-      <dt>Capacity</dt>
-      <dd>{{ r.capacity }}</dd>
-      <dt>Facilities</dt>
-      <dd>{{ r.facilities.length > 0 ? r.facilities.join(', ') : 'None listed' }}</dd>
-    </dl>
+    <div class="card room-detail__header">
+      <h1>{{ r.roomName }}</h1>
+      <dl class="room-detail__facts">
+        <div>
+          <dt>Location</dt>
+          <dd>{{ r.location }}</dd>
+        </div>
+        <div>
+          <dt>Capacity</dt>
+          <dd>{{ r.capacity }}</dd>
+        </div>
+        <div>
+          <dt>Facilities</dt>
+          <dd>{{ r.facilities.length > 0 ? r.facilities.join(', ') : 'None listed' }}</dd>
+        </div>
+      </dl>
+    </div>
 
-    <section class="availability-check">
-      <h2>Check availability</h2>
-      <form (ngSubmit)="checkAvailability()">
-        <label>
-          Date
-          <input type="date" name="date" [(ngModel)]="availabilityDate" required />
-        </label>
-        <label>
-          Start time
-          <input type="time" name="startTime" [(ngModel)]="availabilityStartTime" required />
-        </label>
-        <label>
-          End time
-          <input type="time" name="endTime" [(ngModel)]="availabilityEndTime" required />
-        </label>
-        <button type="submit">Check availability</button>
-      </form>
+    <div class="room-detail__grid">
+      <section class="availability-check card">
+        <h2>Check availability</h2>
+        <form (ngSubmit)="checkAvailability()">
+          <label>
+            Date
+            <input type="date" name="date" [(ngModel)]="availabilityDate" required />
+          </label>
+          <label>
+            Start time
+            <input type="time" name="startTime" [(ngModel)]="availabilityStartTime" required />
+          </label>
+          <label>
+            End time
+            <input type="time" name="endTime" [(ngModel)]="availabilityEndTime" required />
+          </label>
+          <button type="submit">Check availability</button>
+        </form>
 
-      @if (availabilityChecking()) {
-        <p>Checking…</p>
-      } @else if (availabilityError(); as error) {
-        <p class="availability-error">{{ error }}</p>
-      } @else if (availabilityResult(); as result) {
-        @if (result.isAvailable) {
-          <p class="available">This room is available for the selected time.</p>
-        } @else {
-          <p class="unavailable">
-            Not available — it conflicts with a booking from {{ result.conflict!.startTime }} to {{ result.conflict!.endTime }}.
+        @if (availabilityChecking()) {
+          <p>Checking…</p>
+        } @else if (availabilityError(); as error) {
+          <p class="availability-error">{{ error }}</p>
+        } @else if (availabilityResult(); as result) {
+          @if (result.isAvailable) {
+            <p class="available">This room is available for the selected time.</p>
+          } @else {
+            <p class="unavailable">
+              Not available — it conflicts with a booking from {{ result.conflict!.startTime }} to {{ result.conflict!.endTime }}.
+            </p>
+          }
+        }
+      </section>
+
+      <section class="booking-form card">
+        <h2>Book this room</h2>
+        <form (ngSubmit)="submitBooking()" novalidate>
+          <label>
+            Your name
+            <input type="text" name="requesterName" [(ngModel)]="bookingRequesterName" required />
+          </label>
+          <label>
+            Your email
+            <input type="email" name="requesterEmail" [(ngModel)]="bookingRequesterEmail" required />
+          </label>
+          <label>
+            Purpose
+            <input type="text" name="purpose" [(ngModel)]="bookingPurpose" required />
+          </label>
+          <label>
+            Booking date
+            <input type="date" name="bookingDate" [(ngModel)]="bookingDate" required />
+          </label>
+          <label>
+            Booking start time
+            <input type="time" name="bookingStartTime" [(ngModel)]="bookingStartTime" required />
+          </label>
+          <label>
+            Booking end time
+            <input type="time" name="bookingEndTime" [(ngModel)]="bookingEndTime" required />
+          </label>
+          <button type="submit">Book room</button>
+        </form>
+
+        @if (bookingSubmitting()) {
+          <p>Booking…</p>
+        } @else if (bookingError(); as error) {
+          <p class="booking-error">{{ error }}</p>
+        } @else if (bookingConflict(); as conflict) {
+          <p class="booking-conflict">
+            This room is already booked from {{ conflict.startTime }} to {{ conflict.endTime }} — please choose a different time.
+          </p>
+        } @else if (bookingConfirmation(); as confirmation) {
+          <p class="booking-confirmation">
+            Booked! {{ confirmation.purpose }} from {{ confirmation.startTime }} to {{ confirmation.endTime }}.
           </p>
         }
-      }
-    </section>
+      </section>
+    </div>
 
-    <section class="booking-form">
-      <h2>Book this room</h2>
-      <form (ngSubmit)="submitBooking()" novalidate>
-        <label>
-          Your name
-          <input type="text" name="requesterName" [(ngModel)]="bookingRequesterName" required />
-        </label>
-        <label>
-          Your email
-          <input type="email" name="requesterEmail" [(ngModel)]="bookingRequesterEmail" required />
-        </label>
-        <label>
-          Purpose
-          <input type="text" name="purpose" [(ngModel)]="bookingPurpose" required />
-        </label>
-        <label>
-          Booking date
-          <input type="date" name="bookingDate" [(ngModel)]="bookingDate" required />
-        </label>
-        <label>
-          Booking start time
-          <input type="time" name="bookingStartTime" [(ngModel)]="bookingStartTime" required />
-        </label>
-        <label>
-          Booking end time
-          <input type="time" name="bookingEndTime" [(ngModel)]="bookingEndTime" required />
-        </label>
-        <button type="submit">Book room</button>
-      </form>
-
-      @if (bookingSubmitting()) {
-        <p>Booking…</p>
-      } @else if (bookingError(); as error) {
-        <p class="booking-error">{{ error }}</p>
-      } @else if (bookingConflict(); as conflict) {
-        <p class="booking-conflict">
-          This room is already booked from {{ conflict.startTime }} to {{ conflict.endTime }} — please choose a different time.
-        </p>
-      } @else if (bookingConfirmation(); as confirmation) {
-        <p class="booking-confirmation">
-          Booked! {{ confirmation.purpose }} from {{ confirmation.startTime }} to {{ confirmation.endTime }}.
-        </p>
-      }
-    </section>
-
-    <a routerLink="/rooms">Back to room list</a>
+    <a routerLink="/rooms">← Back to room list</a>
   }
 </section>
