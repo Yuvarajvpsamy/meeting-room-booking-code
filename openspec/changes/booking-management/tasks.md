@@ -2,12 +2,12 @@
 
 ## 1. Backend: view own bookings
 
-- [ ] 1.1 Add `BookingSummaryDto` (`id, roomId, roomName, location, startTime, endTime, purpose`); verify the project builds
-- [ ] 1.2 Implement `GET /api/bookings?requesterEmail=` on `BookingsController`, joining `Room` for display fields, ordered by `StartTime` ascending; validate email format, `400` on invalid; add xUnit tests for "Employee with bookings", "Employee with no bookings", and "Bookings for other employees are not included" scenarios
+- [x] 1.1 Add `BookingSummaryDto` (`id, roomId, roomName, location, startTime, endTime, purpose`); verify the project builds
+- [x] 1.2 Implement `GET /api/bookings?requesterEmail=` on `BookingsController`, joining `Room` for display fields, ordered by `StartTime` ascending; validate email format, `400` on invalid; add xUnit tests for "Employee with bookings", "Employee with no bookings", and "Bookings for other employees are not included" scenarios
 
 ## 2. Backend: cancel own booking
 
-- [ ] 2.1 Implement `DELETE /api/bookings/{id}?requesterEmail=` on `BookingsController`: look up the booking, return `404` (no detail) if it doesn't exist or the `requesterEmail` doesn't match, otherwise delete and return `204`; add xUnit tests for "Owner cancels their own booking", "Cancelling with a non-matching email is rejected" (asserting the response is indistinguishable from the not-found case), and "Cancelling a booking that does not exist" scenarios
+- [x] 2.1 Implement `DELETE /api/bookings/{id}?requesterEmail=` on `BookingsController`: look up the booking, return `404` (no detail) if it doesn't exist or the `requesterEmail` doesn't match, otherwise delete and return `204`; add xUnit tests for "Owner cancels their own booking", "Cancelling with a non-matching email is rejected" (asserting the response is indistinguishable from the not-found case), and "Cancelling a booking that does not exist" scenarios
 
 ## 3. Frontend: My Bookings view
 

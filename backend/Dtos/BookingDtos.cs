@@ -17,3 +17,12 @@ public record BookingDto(
     string Purpose,
     DateTime StartTime,
     DateTime EndTime);
+
+public record BookingSummaryDto(
+    int Id,
+    string RoomId,
+    string RoomName,
+    string Location,
+    DateTime StartTime,
+    DateTime EndTime,
+    string Purpose);

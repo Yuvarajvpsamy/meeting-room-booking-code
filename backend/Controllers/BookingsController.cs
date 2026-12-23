@@ -60,4 +60,42 @@ public class BookingsController(AppDbContext db, TimeProvider timeProvider) : Co
 
         return Conflict(new AvailabilityConflictDto(conflict!.StartTime, conflict.EndTime));
     }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<BookingSummaryDto>>> GetBookings([FromQuery] string requesterEmail)
+    {
+        if (!BookingRequestValidator.IsValidEmail(requesterEmail))
+        {
+            return BadRequest("Requester email is not a valid email address.");
+        }
+
+        var bookings = await db.Bookings
+            .Include(b => b.Room)
+            .Where(b => b.RequesterEmail == requesterEmail)
+            .OrderBy(b => b.StartTime)
+            .ToListAsync();
+
+        return Ok(bookings.Select(b => new BookingSummaryDto(
+            b.Id,
+            b.Room!.RoomId,
+            b.Room.RoomName,
+            b.Room.Location,
+            b.StartTime,
+            b.EndTime,
+            b.Purpose)));
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> CancelBooking(int id, [FromQuery] string requesterEmail)
+    {
+        var booking = await db.Bookings.FirstOrDefaultAsync(b => b.Id == id);
+        if (booking is null || booking.RequesterEmail != requesterEmail)
+        {
+            return NotFound();
+        }
+
+        db.Bookings.Remove(booking);
+        await db.SaveChangesAsync();
+        return NoContent();
+    }
 }

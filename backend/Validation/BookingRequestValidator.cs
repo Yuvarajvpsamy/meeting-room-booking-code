@@ -24,7 +24,7 @@ public static class BookingRequestValidator
         return null;
     }
 
-    private static bool IsValidEmail(string email)
+    public static bool IsValidEmail(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
         {
