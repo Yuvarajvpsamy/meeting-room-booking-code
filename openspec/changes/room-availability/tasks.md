@@ -2,18 +2,18 @@
 
 ## 1. Booking entity and overlap check
 
-- [ ] 1.1 Add `Booking` entity (`Id`, `RoomId` FK, `StartTime`, `EndTime`) to `AppDbContext` with an index on `(RoomId, StartTime, EndTime)`; verify the project builds
-- [ ] 1.2 Add the `AddBookings` EF Core migration; verify `dotnet ef database update` creates the `Bookings` table with no errors
-- [ ] 1.3 Add `AppDbContext.HasOverlap(roomId, start, end, excludeBookingId: null)` using the `existing.Start < requestedEnd && requestedStart < existing.End` interval test; add xUnit tests for "Room has no overlapping booking", "Room has an overlapping booking", and "Requested window exactly adjacent to an existing booking" scenarios (seed test bookings directly via the in-memory context)
+- [x] 1.1 Add `Booking` entity (`Id`, `RoomId` FK, `StartTime`, `EndTime`) to `AppDbContext` with an index on `(RoomId, StartTime, EndTime)`; verify the project builds
+- [x] 1.2 Add the `AddBookings` EF Core migration; verify `dotnet ef database update` creates the `Bookings` table with no errors
+- [x] 1.3 Add `AppDbContext.HasOverlap(roomId, start, end, excludeBookingId: null)` using the `existing.Start < requestedEnd && requestedStart < existing.End` interval test; add xUnit tests for "Room has no overlapping booking", "Room has an overlapping booking", and "Requested window exactly adjacent to an existing booking" scenarios (seed test bookings directly via the in-memory context)
 
 ## 2. Backend: booking time-rule validation
 
-- [ ] 2.1 Add `BookingWindowValidator` enforcing working hours (08:00–20:00), 30-minute slot alignment, 90-day advance window, and `endTime > startTime`; add xUnit tests for "Requested time is outside working hours", "Requested time is not aligned to the slot granularity", "Requested date is beyond the advance-booking window", "Requested date is in the past", and "End time is not after start time" scenarios
+- [x] 2.1 Add `BookingWindowValidator` enforcing working hours (08:00–20:00), 30-minute slot alignment, 90-day advance window, and `endTime > startTime`; add xUnit tests for "Requested time is outside working hours", "Requested time is not aligned to the slot granularity", "Requested date is beyond the advance-booking window", "Requested date is in the past", and "End time is not after start time" scenarios
 
 ## 3. Backend: availability endpoint
 
-- [ ] 3.1 Implement `GET /api/rooms/{roomId}/availability` on `RoomsController`, returning `AvailabilityResultDto` using `HasOverlap`; return `400` with the validator's message when `BookingWindowValidator` rejects the window, `404` for an unknown `roomId`
-- [ ] 3.2 Add xUnit integration tests covering: available window returns `isAvailable: true`, conflicting window returns `isAvailable: false` with only `conflict.startTime`/`conflict.endTime` (no requester/purpose fields present on the DTO), and an unknown `roomId` returns 404
+- [x] 3.1 Implement `GET /api/rooms/{roomId}/availability` on `RoomsController`, returning `AvailabilityResultDto` using `HasOverlap`; return `400` with the validator's message when `BookingWindowValidator` rejects the window, `404` for an unknown `roomId`
+- [x] 3.2 Add xUnit integration tests covering: available window returns `isAvailable: true`, conflicting window returns `isAvailable: false` with only `conflict.startTime`/`conflict.endTime` (no requester/purpose fields present on the DTO), and an unknown `roomId` returns 404
 
 ## 4. Frontend: availability check
 

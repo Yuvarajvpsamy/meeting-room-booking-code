@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using MeetingRoomBooking.Api.Models;
 
@@ -7,6 +8,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<Room> Rooms => Set<Room>();
     public DbSet<RoomFacility> RoomFacilities => Set<RoomFacility>();
+    public DbSet<Booking> Bookings => Set<Booking>();
+
+    private static Expression<Func<Booking, bool>> OverlapPredicate(int roomId, DateTime start, DateTime end, int? excludeBookingId) =>
+        b => b.RoomId == roomId &&
+             b.Id != (excludeBookingId ?? -1) &&
+             b.StartTime < end &&
+             start < b.EndTime;
+
+    public bool HasOverlap(int roomId, DateTime start, DateTime end, int? excludeBookingId = null) =>
+        Bookings.Any(OverlapPredicate(roomId, start, end, excludeBookingId));
+
+    public async Task<Booking?> FindOverlapping(int roomId, DateTime start, DateTime end, int? excludeBookingId = null) =>
+        await Bookings
+            .Where(OverlapPredicate(roomId, start, end, excludeBookingId))
+            .OrderBy(b => b.StartTime)
+            .FirstOrDefaultAsync();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,6 +58,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 new { Id = 8, RoomId = 5, Name = "Video Conferencing" },
                 new { Id = 9, RoomId = 5, Name = "Display" }
             );
+        });
+
+        modelBuilder.Entity<Booking>(booking =>
+        {
+            booking.HasOne(b => b.Room)
+                .WithMany()
+                .HasForeignKey(b => b.RoomId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            booking.HasIndex(b => new { b.RoomId, b.StartTime, b.EndTime });
         });
     }
 }

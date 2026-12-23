@@ -22,7 +22,7 @@ public class RoomsControllerTests
     public async Task GetRooms_WithNoFilters_ReturnsAllRooms()
     {
         await using var db = NewSeededContext(nameof(GetRooms_WithNoFilters_ReturnsAllRooms));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms(null, null);
 
@@ -38,7 +38,7 @@ public class RoomsControllerTests
         db.RoomFacilities.RemoveRange(db.RoomFacilities);
         db.Rooms.RemoveRange(db.Rooms);
         await db.SaveChangesAsync();
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms(null, null);
 
@@ -51,7 +51,7 @@ public class RoomsControllerTests
     public async Task GetRooms_FilteredByExistingLocation_ReturnsOnlyMatchingRooms()
     {
         await using var db = NewSeededContext(nameof(GetRooms_FilteredByExistingLocation_ReturnsOnlyMatchingRooms));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms("Floor 1", null);
 
@@ -65,7 +65,7 @@ public class RoomsControllerTests
     public async Task GetRooms_FilteredByLocationWithNoRooms_ReturnsEmptyListNotError()
     {
         await using var db = NewSeededContext(nameof(GetRooms_FilteredByLocationWithNoRooms_ReturnsEmptyListNotError));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms("Floor 99", null);
 
@@ -78,7 +78,7 @@ public class RoomsControllerTests
     public async Task GetRooms_FilteredByMinCapacity_ReturnsOnlyRoomsAtOrAboveCapacity()
     {
         await using var db = NewSeededContext(nameof(GetRooms_FilteredByMinCapacity_ReturnsOnlyRoomsAtOrAboveCapacity));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms(null, 8);
 
@@ -92,7 +92,7 @@ public class RoomsControllerTests
     public async Task GetRooms_FilteredByLocationAndMinCapacity_CombinesBothFilters()
     {
         await using var db = NewSeededContext(nameof(GetRooms_FilteredByLocationAndMinCapacity_CombinesBothFilters));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms("Floor 2", 10);
 
@@ -106,7 +106,7 @@ public class RoomsControllerTests
     public async Task GetRooms_RoomWithMultipleFacilities_ReturnsThemAsSeparateListItems()
     {
         await using var db = NewSeededContext(nameof(GetRooms_RoomWithMultipleFacilities_ReturnsThemAsSeparateListItems));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRooms(null, null);
 
@@ -122,7 +122,7 @@ public class RoomsControllerTests
     public async Task GetRoomDetail_RoomExists_ReturnsFullDetail()
     {
         await using var db = NewSeededContext(nameof(GetRoomDetail_RoomExists_ReturnsFullDetail));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRoomDetail("R001");
 
@@ -138,7 +138,7 @@ public class RoomsControllerTests
     public async Task GetRoomDetail_RoomDoesNotExist_ReturnsNotFoundWithNoInternalDetail()
     {
         await using var db = NewSeededContext(nameof(GetRoomDetail_RoomDoesNotExist_ReturnsNotFoundWithNoInternalDetail));
-        var sut = new RoomsController(db);
+        var sut = new RoomsController(db, TimeProvider.System);
 
         var result = await sut.GetRoomDetail("R999");
 

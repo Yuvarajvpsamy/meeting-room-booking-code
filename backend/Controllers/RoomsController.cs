@@ -3,12 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using MeetingRoomBooking.Api.Data;
 using MeetingRoomBooking.Api.Dtos;
 using MeetingRoomBooking.Api.Models;
+using MeetingRoomBooking.Api.Validation;
 
 namespace MeetingRoomBooking.Api.Controllers;
 
 [ApiController]
 [Route("api/rooms")]
-public class RoomsController(AppDbContext db) : ControllerBase
+public class RoomsController(AppDbContext db, TimeProvider timeProvider) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomSummaryDto>>> GetRooms(
@@ -44,6 +45,36 @@ public class RoomsController(AppDbContext db) : ControllerBase
         }
 
         return Ok(ToDetailDto(room));
+    }
+
+    [HttpGet("{roomId}/availability")]
+    public async Task<ActionResult<AvailabilityResultDto>> GetAvailability(
+        string roomId,
+        [FromQuery] DateOnly date,
+        [FromQuery] TimeOnly startTime,
+        [FromQuery] TimeOnly endTime)
+    {
+        var room = await db.Rooms.FirstOrDefaultAsync(r => r.RoomId == roomId);
+        if (room is null)
+        {
+            return NotFound();
+        }
+
+        var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().DateTime);
+        var validationError = BookingWindowValidator.Validate(date, startTime, endTime, today);
+        if (validationError is not null)
+        {
+            return BadRequest(validationError);
+        }
+
+        var start = date.ToDateTime(startTime);
+        var end = date.ToDateTime(endTime);
+
+        var conflict = await db.FindOverlapping(room.Id, start, end);
+
+        return Ok(conflict is null
+            ? new AvailabilityResultDto(true, null)
+            : new AvailabilityResultDto(false, new AvailabilityConflictDto(conflict.StartTime, conflict.EndTime)));
     }
 
     private static RoomSummaryDto ToSummaryDto(Room room) => new(
