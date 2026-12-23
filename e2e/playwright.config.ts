@@ -2,7 +2,12 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: true,
+  // Several specs seed/clean up data with raw `sqlite3` CLI calls against the one shared
+  // rooms.db file (the app itself is race-safe — see booking-create's design — but these
+  // out-of-band CLI writes have no such protection against each other). Run serially to
+  // avoid transient "database is locked" failures between spec files.
+  fullyParallel: false,
+  workers: 1,
   retries: 0,
   reporter: [['list']],
   use: {

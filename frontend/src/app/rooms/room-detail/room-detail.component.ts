@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RoomsService } from '../rooms.service';
 import { AvailabilityResult, Room } from '../room.model';
+import { BookingsService } from '../../bookings/bookings.service';
+import { Booking, BookingConflict, BookingConflictError } from '../../bookings/booking.model';
 
 @Component({
   selector: 'app-room-detail',
@@ -13,6 +15,7 @@ import { AvailabilityResult, Room } from '../room.model';
 })
 export class RoomDetailComponent {
   private readonly roomsService = inject(RoomsService);
+  private readonly bookingsService = inject(BookingsService);
   private readonly route = inject(ActivatedRoute);
   private readonly roomId: string | null;
 
@@ -26,6 +29,17 @@ export class RoomDetailComponent {
   protected readonly availabilityChecking = signal(false);
   protected readonly availabilityResult = signal<AvailabilityResult | null>(null);
   protected readonly availabilityError = signal<string | null>(null);
+
+  protected readonly bookingRequesterName = signal('');
+  protected readonly bookingRequesterEmail = signal('');
+  protected readonly bookingPurpose = signal('');
+  protected readonly bookingDate = signal('');
+  protected readonly bookingStartTime = signal('');
+  protected readonly bookingEndTime = signal('');
+  protected readonly bookingSubmitting = signal(false);
+  protected readonly bookingConfirmation = signal<Booking | null>(null);
+  protected readonly bookingConflict = signal<BookingConflict | null>(null);
+  protected readonly bookingError = signal<string | null>(null);
 
   constructor() {
     this.roomId = this.route.snapshot.paramMap.get('roomId');
@@ -66,6 +80,42 @@ export class RoomDetailComponent {
         error: (err: Error) => {
           this.availabilityError.set(err.message);
           this.availabilityChecking.set(false);
+        },
+      });
+  }
+
+  protected submitBooking(): void {
+    if (!this.roomId) {
+      return;
+    }
+
+    this.bookingSubmitting.set(true);
+    this.bookingConfirmation.set(null);
+    this.bookingConflict.set(null);
+    this.bookingError.set(null);
+
+    this.bookingsService
+      .createBooking({
+        roomId: this.roomId,
+        requesterName: this.bookingRequesterName(),
+        requesterEmail: this.bookingRequesterEmail(),
+        purpose: this.bookingPurpose(),
+        date: this.bookingDate(),
+        startTime: this.bookingStartTime(),
+        endTime: this.bookingEndTime(),
+      })
+      .subscribe({
+        next: (booking) => {
+          this.bookingConfirmation.set(booking);
+          this.bookingSubmitting.set(false);
+        },
+        error: (err: Error) => {
+          if (err instanceof BookingConflictError) {
+            this.bookingConflict.set(err.conflict);
+          } else {
+            this.bookingError.set(err.message);
+          }
+          this.bookingSubmitting.set(false);
         },
       });
   }

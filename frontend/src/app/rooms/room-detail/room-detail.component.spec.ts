@@ -148,4 +148,91 @@ describe('RoomDetailComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('working hours');
   });
+
+  function setBookingFields(fixture: ReturnType<typeof createWithRoomId>) {
+    const component = fixture.componentInstance as unknown as {
+      bookingRequesterName: { set: (v: string) => void };
+      bookingRequesterEmail: { set: (v: string) => void };
+      bookingPurpose: { set: (v: string) => void };
+      bookingDate: { set: (v: string) => void };
+      bookingStartTime: { set: (v: string) => void };
+      bookingEndTime: { set: (v: string) => void };
+      submitBooking: () => void;
+    };
+    component.bookingRequesterName.set('Jane Doe');
+    component.bookingRequesterEmail.set('jane@example.com');
+    component.bookingPurpose.set('Team sync');
+    component.bookingDate.set('2026-01-10');
+    component.bookingStartTime.set('09:00');
+    component.bookingEndTime.set('10:00');
+    return component;
+  }
+
+  it('shows a confirmation when the booking is created successfully', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = setBookingFields(fixture);
+    component.submitBooking();
+
+    httpMock.expectOne('/api/bookings').flush({
+      id: 1,
+      roomId: 'R001',
+      requesterName: 'Jane Doe',
+      requesterEmail: 'jane@example.com',
+      purpose: 'Team sync',
+      startTime: '2026-01-10T09:00:00',
+      endTime: '2026-01-10T10:00:00',
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Booked!');
+    expect(text).toContain('Team sync');
+  });
+
+  it('shows the conflicting time range as a user-facing message on a 409 response', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = setBookingFields(fixture);
+    component.submitBooking();
+
+    httpMock
+      .expectOne('/api/bookings')
+      .flush({ startTime: '2026-01-10T09:00:00', endTime: '2026-01-10T10:00:00' }, { status: 409, statusText: 'Conflict' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('already booked');
+    expect(text).toContain('2026-01-10T09:00:00');
+  });
+
+  it('shows a validation message as a user-facing error on a 400 response', async () => {
+    const fixture = createWithRoomId('R001');
+    fixture.detectChanges();
+    httpMock.expectOne('/api/rooms/R001').flush(orchid);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = setBookingFields(fixture);
+    component.submitBooking();
+
+    httpMock
+      .expectOne('/api/bookings')
+      .flush('Requester email is not a valid email address.', { status: 400, statusText: 'Bad Request' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('email');
+  });
 });

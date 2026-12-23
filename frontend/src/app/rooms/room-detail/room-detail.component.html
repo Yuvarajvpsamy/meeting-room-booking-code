@@ -48,6 +48,51 @@
       }
     </section>
 
+    <section class="booking-form">
+      <h2>Book this room</h2>
+      <form (ngSubmit)="submitBooking()">
+        <label>
+          Your name
+          <input type="text" name="requesterName" [(ngModel)]="bookingRequesterName" required />
+        </label>
+        <label>
+          Your email
+          <input type="email" name="requesterEmail" [(ngModel)]="bookingRequesterEmail" required />
+        </label>
+        <label>
+          Purpose
+          <input type="text" name="purpose" [(ngModel)]="bookingPurpose" required />
+        </label>
+        <label>
+          Booking date
+          <input type="date" name="bookingDate" [(ngModel)]="bookingDate" required />
+        </label>
+        <label>
+          Booking start time
+          <input type="time" name="bookingStartTime" [(ngModel)]="bookingStartTime" required />
+        </label>
+        <label>
+          Booking end time
+          <input type="time" name="bookingEndTime" [(ngModel)]="bookingEndTime" required />
+        </label>
+        <button type="submit">Book room</button>
+      </form>
+
+      @if (bookingSubmitting()) {
+        <p>Booking…</p>
+      } @else if (bookingError(); as error) {
+        <p class="booking-error">{{ error }}</p>
+      } @else if (bookingConflict(); as conflict) {
+        <p class="booking-conflict">
+          This room is already booked from {{ conflict.startTime }} to {{ conflict.endTime }} — please choose a different time.
+        </p>
+      } @else if (bookingConfirmation(); as confirmation) {
+        <p class="booking-confirmation">
+          Booked! {{ confirmation.purpose }} from {{ confirmation.startTime }} to {{ confirmation.endTime }}.
+        </p>
+      }
+    </section>
+
     <a routerLink="/rooms">Back to room list</a>
   }
 </section>

@@ -34,16 +34,16 @@ test.describe('room-availability', () => {
     await page.getByRole('link', { name: /Orchid/ }).click();
     await expect(page.getByRole('heading', { name: 'Orchid' })).toBeVisible();
 
-    await page.getByLabel('Date').fill(bookingDate);
-    await page.getByLabel('Start time').fill('09:30');
-    await page.getByLabel('End time').fill('10:30');
+    await page.getByLabel('Date', { exact: true }).fill(bookingDate);
+    await page.getByLabel('Start time', { exact: true }).fill('09:30');
+    await page.getByLabel('End time', { exact: true }).fill('10:30');
     await page.getByRole('button', { name: 'Check availability' }).click();
 
     await expect(page.getByText(/Not available/)).toBeVisible();
     await expect(page.getByText(/conflicts with a booking/)).toBeVisible();
 
-    await page.getByLabel('Start time').fill('11:00');
-    await page.getByLabel('End time').fill('12:00');
+    await page.getByLabel('Start time', { exact: true }).fill('11:00');
+    await page.getByLabel('End time', { exact: true }).fill('12:00');
     await page.getByRole('button', { name: 'Check availability' }).click();
 
     await expect(page.getByText('This room is available for the selected time.')).toBeVisible();

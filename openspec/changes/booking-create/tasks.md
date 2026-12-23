@@ -25,13 +25,13 @@
 
 ## 5. Frontend: booking form
 
-- [ ] 5.1 Add a `createBooking` method to a booking-focused service (new `BookingsService` or extend `RoomsService`), posting to `/api/bookings`; add Vitest test with a mocked HTTP response for success, conflict, and validation-error cases
-- [ ] 5.2 Add a booking form to `RoomDetailComponent` (requester name, email, purpose, date, start/end time, submit), reusing the same date/time input pattern as the availability-check section; add Vitest test asserting a successful submission shows a confirmation
-- [ ] 5.3 Surface the `409` conflict (with the conflicting time range) and `400` validation messages as user-facing errors in the booking form, not a generic failure message; add Vitest tests for both cases
+- [x] 5.1 Add a `createBooking` method to a booking-focused service (new `BookingsService` or extend `RoomsService`), posting to `/api/bookings`; add Vitest test with a mocked HTTP response for success, conflict, and validation-error cases
+- [x] 5.2 Add a booking form to `RoomDetailComponent` (requester name, email, purpose, date, start/end time, submit), reusing the same date/time input pattern as the availability-check section; add Vitest test asserting a successful submission shows a confirmation
+- [x] 5.3 Surface the `409` conflict (with the conflicting time range) and `400` validation messages as user-facing errors in the booking form, not a generic failure message; add Vitest tests for both cases
 
 ## 6. End-to-end verification
 
-- [ ] 6.1 Extend the Playwright e2e suite (tagged `booking-create`) with a test that: opens a room's detail page → submits a valid booking (expect confirmation) → submits an overlapping booking for the same window (expect conflict message with the time range) → submits a booking with an invalid email (expect validation message)
+- [x] 6.1 Extend the Playwright e2e suite (tagged `booking-create`) with a test that: opens a room's detail page → submits a valid booking (expect confirmation) → submits an overlapping booking for the same window (expect conflict message with the time range) → submits a booking with an invalid email (expect validation message)
 
 ## Workflow follow-up
 
