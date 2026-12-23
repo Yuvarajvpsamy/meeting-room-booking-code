@@ -1,0 +1,19 @@
+<section class="room-detail">
+  @if (loading()) {
+    <p>Loading room…</p>
+  } @else if (notFound()) {
+    <p class="not-found">We couldn't find that room. It may have been removed.</p>
+    <a routerLink="/rooms">Back to room list</a>
+  } @else if (room(); as r) {
+    <h1>{{ r.roomName }}</h1>
+    <dl>
+      <dt>Location</dt>
+      <dd>{{ r.location }}</dd>
+      <dt>Capacity</dt>
+      <dd>{{ r.capacity }}</dd>
+      <dt>Facilities</dt>
+      <dd>{{ r.facilities.length > 0 ? r.facilities.join(', ') : 'None listed' }}</dd>
+    </dl>
+    <a routerLink="/rooms">Back to room list</a>
+  }
+</section>

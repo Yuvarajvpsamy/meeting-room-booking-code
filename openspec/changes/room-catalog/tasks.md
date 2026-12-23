@@ -22,18 +22,18 @@
 
 ## 4. Frontend: room list and filters
 
-- [ ] 4.1 Add `RoomsService` (Angular `HttpClient`) calling `GET /api/rooms` with optional `location`/`minCapacity` params; add Vitest test with a mocked HTTP response
-- [ ] 4.2 Add `RoomListComponent` rendering name, location, capacity, and facilities for each room, with location and minimum-capacity filter inputs; add Vitest test asserting the filtered list renders only matching rooms
-- [ ] 4.3 Add an empty-state message in `RoomListComponent` when no rooms match; add Vitest test for the empty-catalog/no-match case
+- [x] 4.1 Add `RoomsService` (Angular `HttpClient`) calling `GET /api/rooms` with optional `location`/`minCapacity` params; add Vitest test with a mocked HTTP response
+- [x] 4.2 Add `RoomListComponent` rendering name, location, capacity, and facilities for each room, with location and minimum-capacity filter inputs; add Vitest test asserting the filtered list renders only matching rooms
+- [x] 4.3 Add an empty-state message in `RoomListComponent` when no rooms match; add Vitest test for the empty-catalog/no-match case
 
 ## 5. Frontend: room detail
 
-- [ ] 5.1 Add `RoomDetailComponent` + route, calling `RoomsService` for a single room by `roomId`; add Vitest test asserting detail fields render
-- [ ] 5.2 Handle a not-found room in `RoomDetailComponent` with a user-facing message (no internal error detail); add Vitest test for the not-found case
+- [x] 5.1 Add `RoomDetailComponent` + route, calling `RoomsService` for a single room by `roomId`; add Vitest test asserting detail fields render
+- [x] 5.2 Handle a not-found room in `RoomDetailComponent` with a user-facing message (no internal error detail); add Vitest test for the not-found case
 
 ## 6. End-to-end verification
 
-- [ ] 6.1 Add a Playwright e2e test (top-level `e2e/`, tagged `room-catalog`) covering: open the app → room list renders 5 rooms → filter by location → filter by capacity → open a room's detail view
+- [x] 6.1 Add a Playwright e2e test (top-level `e2e/`, tagged `room-catalog`) covering: open the app → room list renders 5 rooms → filter by location → filter by capacity → open a room's detail view
 
 ## Workflow follow-up
 

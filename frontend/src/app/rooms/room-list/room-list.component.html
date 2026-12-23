@@ -1,0 +1,34 @@
+<section class="room-list">
+  <h1>Meeting Rooms</h1>
+
+  <form class="filters" (ngSubmit)="applyFilters()">
+    <label>
+      Location
+      <input type="text" name="location" [(ngModel)]="locationFilter" placeholder="e.g. Floor 1" />
+    </label>
+    <label>
+      Minimum capacity
+      <input type="number" name="minCapacity" [(ngModel)]="minCapacityFilter" min="1" />
+    </label>
+    <button type="submit">Search</button>
+  </form>
+
+  @if (loading()) {
+    <p>Loading rooms…</p>
+  } @else if (rooms().length === 0 && hasSearched()) {
+    <p class="empty-state">No rooms match your filters.</p>
+  } @else {
+    <ul class="rooms">
+      @for (room of rooms(); track room.roomId) {
+        <li>
+          <a [routerLink]="['/rooms', room.roomId]">
+            <strong>{{ room.roomName }}</strong> — {{ room.location }}, seats {{ room.capacity }}
+            @if (room.facilities.length > 0) {
+              <span class="facilities">({{ room.facilities.join(', ') }})</span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

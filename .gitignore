@@ -8,8 +8,14 @@ node_modules/
 dist/
 .angular/
 
+# Playwright (e2e/)
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+e2e/playwright/.cache/
+
 # OS / editor
 .vs/
 .vscode/*
 !.vscode/extensions.json
-backend/rooms.db
+backend/rooms.db*
