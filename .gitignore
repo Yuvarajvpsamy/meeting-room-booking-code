@@ -12,3 +12,4 @@ dist/
 .vs/
 .vscode/*
 !.vscode/extensions.json
+backend/rooms.db
