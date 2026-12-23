@@ -232,7 +232,7 @@ describe('RoomDetailComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('email');
+    const errorEl = (fixture.nativeElement as HTMLElement).querySelector('.booking-error');
+    expect(errorEl?.textContent).toContain('Requester email is not a valid email address.');
   });
 });

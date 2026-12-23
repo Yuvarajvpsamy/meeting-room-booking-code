@@ -91,6 +91,19 @@ public class BookingsControllerTests : IDisposable
     }
 
     [Fact]
+    public async Task CreateBooking_InvalidRequesterEmail_ReturnsBadRequest()
+    {
+        using var db = NewContext();
+        var sut = new BookingsController(db, Clock);
+        var invalid = ValidRequest() with { RequesterEmail = "not-an-email" };
+
+        var result = await sut.CreateBooking(invalid);
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        Assert.Contains("email", (string)badRequest.Value!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task CreateBooking_PastDate_ReturnsBadRequest()
     {
         using var db = NewContext();

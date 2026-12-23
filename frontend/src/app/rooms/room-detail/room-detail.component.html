@@ -50,7 +50,7 @@
 
     <section class="booking-form">
       <h2>Book this room</h2>
-      <form (ngSubmit)="submitBooking()">
+      <form (ngSubmit)="submitBooking()" novalidate>
         <label>
           Your name
           <input type="text" name="requesterName" [(ngModel)]="bookingRequesterName" required />

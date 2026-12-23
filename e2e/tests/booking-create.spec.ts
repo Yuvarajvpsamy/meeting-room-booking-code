@@ -48,6 +48,6 @@ test.describe('booking-create', () => {
     await page.getByLabel('Booking end time').fill('15:00');
     await page.getByRole('button', { name: 'Book room' }).click();
 
-    await expect(page.getByText(/email/i)).toBeVisible();
+    await expect(page.locator('.booking-error')).toHaveText('Requester email is not a valid email address.');
   });
 });
