@@ -2,26 +2,26 @@
 
 ## 1. Schema: extend Booking with requester fields
 
-- [ ] 1.1 Add `RequesterName`, `RequesterEmail`, `Purpose` (required strings) to the `Booking` entity; verify the project builds
-- [ ] 1.2 Add the `AddBookingRequesterFields` EF Core migration; verify `dotnet ef database update` applies it with no errors
+- [x] 1.1 Add `RequesterName`, `RequesterEmail`, `Purpose` (required strings) to the `Booking` entity; verify the project builds
+- [x] 1.2 Add the `AddBookingRequesterFields` EF Core migration; verify `dotnet ef database update` applies it with no errors
 
 ## 2. Backend: race-safe booking creation
 
-- [ ] 2.1 Add `AppDbContext.TryCreateBookingAsync(Booking booking)` — opens an EF Core transaction, issues a lock-forcing no-op `UPDATE` on the target room, runs `FindOverlapping`, then either rolls back and returns the conflict or inserts, saves, and commits; verify the project builds
-- [ ] 2.2 Add an xUnit test harness that runs `AppDbContext` against a real SQLite `file::memory:?cache=shared` connection (kept open for the test), not the `InMemory` provider, since this path needs real transaction/locking semantics
-- [ ] 2.3 Add xUnit test for "Valid booking for a free window" scenario using the SQLite-backed harness
-- [ ] 2.4 Add xUnit test for "Overlapping booking is rejected" scenario
-- [ ] 2.5 Add xUnit test for "Two near-simultaneous requests for the same free window" scenario — fire two `TryCreateBookingAsync` calls concurrently (`Task.WhenAll`) for the same room/window and assert exactly one succeeds
-- [ ] 2.6 Add xUnit test for "Adjacent, non-overlapping booking is accepted" scenario
+- [x] 2.1 Add `AppDbContext.TryCreateBookingAsync(Booking booking)` — opens an EF Core transaction, issues a lock-forcing no-op `UPDATE` on the target room, runs `FindOverlapping`, then either rolls back and returns the conflict or inserts, saves, and commits; verify the project builds
+- [x] 2.2 Add an xUnit test harness that runs `AppDbContext` against a real SQLite `file::memory:?cache=shared` connection (kept open for the test), not the `InMemory` provider, since this path needs real transaction/locking semantics
+- [x] 2.3 Add xUnit test for "Valid booking for a free window" scenario using the SQLite-backed harness
+- [x] 2.4 Add xUnit test for "Overlapping booking is rejected" scenario
+- [x] 2.5 Add xUnit test for "Two near-simultaneous requests for the same free window" scenario — fire two `TryCreateBookingAsync` calls concurrently (`Task.WhenAll`) for the same room/window and assert exactly one succeeds
+- [x] 2.6 Add xUnit test for "Adjacent, non-overlapping booking is accepted" scenario
 
 ## 3. Backend: request validation
 
-- [ ] 3.1 Add request-field validation (non-empty trimmed requester name and purpose; email format via `MailAddress`); add xUnit tests for "Missing or empty requester name", "Invalid requester email", and "Missing or empty purpose" scenarios
-- [ ] 3.2 Reuse `BookingWindowValidator` and the no-past-time check for the booking window; add xUnit tests for "Booking for a past date is rejected", "Booking outside working hours is rejected", "Booking not aligned to the slot granularity is rejected", and "Booking beyond the advance-booking window is rejected" scenarios
+- [x] 3.1 Add request-field validation (non-empty trimmed requester name and purpose; email format via `MailAddress`); add xUnit tests for "Missing or empty requester name", "Invalid requester email", and "Missing or empty purpose" scenarios
+- [x] 3.2 Reuse `BookingWindowValidator` and the no-past-time check for the booking window; add xUnit tests for "Booking for a past date is rejected", "Booking outside working hours is rejected", "Booking not aligned to the slot granularity is rejected", and "Booking beyond the advance-booking window is rejected" scenarios
 
 ## 4. Backend: endpoint
 
-- [ ] 4.1 Add `BookingsController` with `POST /api/bookings`: validates the request, calls `TryCreateBookingAsync`, returns `201` with `BookingDto` on success, `409` with `BookingConflictDto` on overlap, `400` on validation failure, `404` for an unknown `roomId`; add xUnit integration tests covering all four response codes end to end through the controller action
+- [x] 4.1 Add `BookingsController` with `POST /api/bookings`: validates the request, calls `TryCreateBookingAsync`, returns `201` with `BookingDto` on success, `409` with `BookingConflictDto` on overlap, `400` on validation failure, `404` for an unknown `roomId`; add xUnit integration tests covering all four response codes end to end through the controller action
 
 ## 5. Frontend: booking form
 

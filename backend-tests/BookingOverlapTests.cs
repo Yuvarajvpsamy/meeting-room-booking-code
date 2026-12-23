@@ -35,6 +35,9 @@ public class BookingOverlapTests
             RoomId = 1,
             StartTime = new DateTime(2026, 1, 10, 9, 0, 0),
             EndTime = new DateTime(2026, 1, 10, 10, 0, 0),
+            RequesterName = "Test Requester",
+            RequesterEmail = "test@example.com",
+            Purpose = "Test meeting",
         });
         db.SaveChanges();
 
@@ -52,6 +55,9 @@ public class BookingOverlapTests
             RoomId = 1,
             StartTime = new DateTime(2026, 1, 10, 9, 0, 0),
             EndTime = new DateTime(2026, 1, 10, 10, 0, 0),
+            RequesterName = "Test Requester",
+            RequesterEmail = "test@example.com",
+            Purpose = "Test meeting",
         });
         db.SaveChanges();
 

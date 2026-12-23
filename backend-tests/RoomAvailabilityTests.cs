@@ -9,11 +9,6 @@ namespace MeetingRoomBooking.Api.Tests;
 
 public class RoomAvailabilityTests
 {
-    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => now;
-    }
-
     private static readonly TimeProvider Clock = new FixedTimeProvider(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
 
     private static AppDbContext NewSeededContext(string dbName)
@@ -49,6 +44,9 @@ public class RoomAvailabilityTests
             RoomId = 1,
             StartTime = new DateTime(2026, 1, 10, 9, 0, 0),
             EndTime = new DateTime(2026, 1, 10, 10, 0, 0),
+            RequesterName = "Test Requester",
+            RequesterEmail = "test@example.com",
+            Purpose = "Test meeting",
         });
         await db.SaveChangesAsync();
         var sut = new RoomsController(db, Clock);

@@ -25,6 +25,32 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .OrderBy(b => b.StartTime)
             .FirstOrDefaultAsync();
 
+    /// <summary>
+    /// Creates a booking only if the window is still free, closing the check-then-write race: a
+    /// harmless UPDATE on the room forces SQLite's write lock before the overlap check runs, so a
+    /// second concurrent caller blocks here until this transaction commits or rolls back, and then
+    /// sees this booking (if created) in its own check.
+    /// </summary>
+    public async Task<(Booking? Created, Booking? Conflict)> TryCreateBookingAsync(Booking booking)
+    {
+        await using var transaction = await Database.BeginTransactionAsync();
+
+        await Database.ExecuteSqlRawAsync(
+            "UPDATE Rooms SET RoomName = RoomName WHERE Id = {0}", booking.RoomId);
+
+        var conflict = await FindOverlapping(booking.RoomId, booking.StartTime, booking.EndTime);
+        if (conflict is not null)
+        {
+            await transaction.RollbackAsync();
+            return (null, conflict);
+        }
+
+        Bookings.Add(booking);
+        await SaveChangesAsync();
+        await transaction.CommitAsync();
+        return (booking, null);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Room>(room =>
