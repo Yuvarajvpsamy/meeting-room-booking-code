@@ -1,7 +1,13 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
-import { Booking, BookingConflict, BookingConflictError, CreateBookingRequest } from './booking.model';
+import {
+  Booking,
+  BookingConflict,
+  BookingConflictError,
+  BookingSummary,
+  CreateBookingRequest,
+} from './booking.model';
 
 @Injectable({ providedIn: 'root' })
 export class BookingsService {
@@ -17,6 +23,23 @@ export class BookingsService {
         const message = typeof err.error === 'string' ? err.error : 'Unable to create booking.';
         return throwError(() => new Error(message));
       }),
+    );
+  }
+
+  getBookings(requesterEmail: string): Observable<BookingSummary[]> {
+    const params = new HttpParams().set('requesterEmail', requesterEmail);
+    return this.http.get<BookingSummary[]>(this.baseUrl, { params }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const message = typeof err.error === 'string' ? err.error : 'Unable to load bookings.';
+        return throwError(() => new Error(message));
+      }),
+    );
+  }
+
+  cancelBooking(id: number, requesterEmail: string): Observable<void> {
+    const params = new HttpParams().set('requesterEmail', requesterEmail);
+    return this.http.delete<void>(`${this.baseUrl}/${id}`, { params }).pipe(
+      catchError(() => throwError(() => new Error('Unable to cancel that booking.'))),
     );
   }
 }

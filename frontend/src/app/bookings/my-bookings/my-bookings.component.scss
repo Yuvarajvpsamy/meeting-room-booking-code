@@ -1,0 +1,22 @@
+.bookings {
+  list-style: none;
+  padding: 0;
+
+  li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+.confirm-cancel {
+  margin-left: 0.5rem;
+}
+
+.empty-state {
+  color: #666;
+}
+
+.my-bookings-error,
+.cancel-error {
+  color: #a00;
+}

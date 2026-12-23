@@ -11,13 +11,13 @@
 
 ## 3. Frontend: My Bookings view
 
-- [ ] 3.1 Extend `BookingsService` with `getBookings(requesterEmail)` and `cancelBooking(id, requesterEmail)`; add Vitest tests with mocked HTTP responses for the list call and for both cancel outcomes (success, rejected)
-- [ ] 3.2 Add a `MyBookingsComponent` + route: email input, list of bookings (room, date/time, purpose), a cancel button per booking with a confirmation step before calling `cancelBooking`; add Vitest tests asserting the list renders and a successful cancellation removes the booking from the displayed list
-- [ ] 3.3 Add a nav link to the "My Bookings" view in the app shell
+- [x] 3.1 Extend `BookingsService` with `getBookings(requesterEmail)` and `cancelBooking(id, requesterEmail)`; add Vitest tests with mocked HTTP responses for the list call and for both cancel outcomes (success, rejected)
+- [x] 3.2 Add a `MyBookingsComponent` + route: email input, list of bookings (room, date/time, purpose), a cancel button per booking with a confirmation step before calling `cancelBooking`; add Vitest tests asserting the list renders and a successful cancellation removes the booking from the displayed list
+- [x] 3.3 Add a nav link to the "My Bookings" view in the app shell
 
 ## 4. End-to-end verification
 
-- [ ] 4.1 Extend the Playwright e2e suite (tagged `booking-management`) with a test that: creates a booking via the existing booking form → navigates to My Bookings with that email → confirms the booking appears → cancels it (confirming the confirmation step) → confirms it no longer appears in the list
+- [x] 4.1 Extend the Playwright e2e suite (tagged `booking-management`) with a test that: creates a booking via the existing booking form → navigates to My Bookings with that email → confirms the booking appears → cancels it (confirming the confirmation step) → confirms it no longer appears in the list
 
 ## Workflow follow-up
 

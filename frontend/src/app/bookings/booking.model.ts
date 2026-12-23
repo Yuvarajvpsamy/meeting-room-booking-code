@@ -23,6 +23,16 @@ export interface BookingConflict {
   endTime: string;
 }
 
+export interface BookingSummary {
+  id: number;
+  roomId: string;
+  roomName: string;
+  location: string;
+  startTime: string;
+  endTime: string;
+  purpose: string;
+}
+
 export class BookingConflictError extends Error {
   constructor(public readonly conflict: BookingConflict) {
     super('This room is already booked for part of the requested window.');

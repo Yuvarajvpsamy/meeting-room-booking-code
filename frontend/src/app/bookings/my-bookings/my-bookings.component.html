@@ -1,0 +1,43 @@
+<section class="my-bookings">
+  <h1>My Bookings</h1>
+
+  <form (ngSubmit)="loadBookings()" novalidate>
+    <label>
+      Your email
+      <input type="email" name="email" [(ngModel)]="email" required />
+    </label>
+    <button type="submit">Show my bookings</button>
+  </form>
+
+  @if (loading()) {
+    <p>Loading…</p>
+  } @else if (error(); as e) {
+    <p class="my-bookings-error">{{ e }}</p>
+  } @else if (loaded()) {
+    @if (bookings().length === 0) {
+      <p class="empty-state">You have no bookings.</p>
+    } @else {
+      <ul class="bookings">
+        @for (b of bookings(); track b.id) {
+          <li>
+            <strong>{{ b.roomName }}</strong> ({{ b.location }}) — {{ b.startTime }} to {{ b.endTime }} —
+            {{ b.purpose }}
+            @if (pendingCancelId() === b.id) {
+              <span class="confirm-cancel">
+                Cancel this booking?
+                <button type="button" (click)="confirmCancel(b.id)">Yes, cancel</button>
+                <button type="button" (click)="cancelCancel()">No</button>
+              </span>
+            } @else {
+              <button type="button" (click)="requestCancel(b.id)">Cancel</button>
+            }
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @if (cancelError(); as ce) {
+    <p class="cancel-error">{{ ce }}</p>
+  }
+</section>
