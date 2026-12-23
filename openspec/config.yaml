@@ -17,7 +17,7 @@ rules:
   proposal:
     - End with the risk tier (low / medium / high) and "## References Consulted" naming the wiki
       pages and sections read, or "not consulted — no relevant section".
-    - State security impact: auth, data exposure, new dependencies, or "none".
+    - "State security impact: auth, data exposure, new dependencies, or none."
     - Every requirement referenced must map to wiki/requirements/functional-spec.md or a row in
       wiki/decisions/register.md — never invent scope. Anything else is an open question.
   specs:
@@ -25,7 +25,7 @@ rules:
   design:
     - Include endpoint and downstream-call contract tables for API changes.
   tasks:
-    - Pair each scenario with a test task: xUnit (backend), Vitest (frontend), or Playwright
+    - Pair each scenario with a test task, using xUnit (backend), Vitest (frontend), or Playwright
       (end-to-end).
 
 operations:
