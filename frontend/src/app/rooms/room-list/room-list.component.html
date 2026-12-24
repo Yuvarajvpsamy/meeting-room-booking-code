@@ -1,19 +1,19 @@
 <section class="room-list page">
-  <div class="page-head">
-    <h1>Meeting Rooms</h1>
-    <p class="page-head__subtitle">Browse available rooms, filter by floor or headcount, and check them out.</p>
+  <div class="hero">
+    <h1>Find your perfect meeting room</h1>
+    <p>Browse real-time availability across every floor, compare amenities, and reserve a room in seconds.</p>
   </div>
 
-  <form class="filters toolbar" (ngSubmit)="applyFilters()">
+  <form class="filters search-bar toolbar" (ngSubmit)="applyFilters()">
     <label>
-      Location
+      📍 Location
       <input type="text" name="location" [(ngModel)]="locationFilter" placeholder="e.g. Floor 1" />
     </label>
     <label>
-      Minimum capacity
+      👥 Minimum capacity
       <input type="number" name="minCapacity" [(ngModel)]="minCapacityFilter" min="1" placeholder="Any" />
     </label>
-    <button type="submit">Search</button>
+    <button type="submit">Search rooms</button>
   </form>
 
   @if (loading()) {
@@ -22,20 +22,26 @@
     <p class="empty-state">No rooms match your filters.</p>
   } @else {
     <ul class="rooms">
-      @for (room of rooms(); track room.roomId) {
+      @for (room of rooms(); track room.roomId; let i = $index) {
         <li>
           <a [routerLink]="['/rooms', room.roomId]" class="room-card">
+            <div class="photo-banner" [ngClass]="photoBannerClass(i)">
+              {{ roomIcon(i) }}
+              <span class="pill-tag pill-tag--top-left">● Available to book</span>
+              <span class="pill-tag pill-tag--top-right">👥 Seats {{ room.capacity }}</span>
+            </div>
             <div class="room-card__main">
               <strong class="room-card__name">{{ room.roomName }}</strong>
-              <span class="room-card__meta">{{ room.location }} · seats {{ room.capacity }}</span>
+              <span class="room-card__meta">📍 {{ room.location }}</span>
             </div>
             @if (room.facilities.length > 0) {
               <div class="room-card__facilities">
                 @for (facility of room.facilities; track facility) {
-                  <span class="badge">{{ facility }}</span>
+                  <span class="amenity"><span class="amenity__icon">{{ facilityIcon(facility) }}</span>{{ facility }}</span>
                 }
               </div>
             }
+            <span class="room-card__cta">View details &amp; book →</span>
           </a>
         </li>
       }

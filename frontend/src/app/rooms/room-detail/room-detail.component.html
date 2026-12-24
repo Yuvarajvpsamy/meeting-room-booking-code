@@ -7,60 +7,84 @@
       <a routerLink="/rooms">← Back to room list</a>
     </div>
   } @else if (room(); as r) {
-    <div class="card room-detail__header">
+    <a routerLink="/rooms" class="back-link">← Back to room list</a>
+
+    <div class="room-detail__hero hero">
+      <span class="pill-tag pill-tag--top-left">● Available to book</span>
       <h1>{{ r.roomName }}</h1>
-      <dl class="room-detail__facts">
-        <div>
-          <dt>Location</dt>
-          <dd>{{ r.location }}</dd>
-        </div>
-        <div>
-          <dt>Capacity</dt>
-          <dd>{{ r.capacity }}</dd>
-        </div>
-        <div>
-          <dt>Facilities</dt>
-          <dd>{{ r.facilities.length > 0 ? r.facilities.join(', ') : 'None listed' }}</dd>
-        </div>
-      </dl>
+      <p>📍 {{ r.location }} · 👥 Seats up to {{ r.capacity }} people</p>
     </div>
 
     <div class="room-detail__grid">
-      <section class="availability-check card">
-        <h2>Check availability</h2>
-        <form (ngSubmit)="checkAvailability()">
-          <label>
-            Date
-            <input type="date" name="date" [(ngModel)]="availabilityDate" required />
-          </label>
-          <label>
-            Start time
-            <input type="time" name="startTime" [(ngModel)]="availabilityStartTime" required />
-          </label>
-          <label>
-            End time
-            <input type="time" name="endTime" [(ngModel)]="availabilityEndTime" required />
-          </label>
-          <button type="submit">Check availability</button>
-        </form>
+      <div class="room-detail__about">
+        <section class="card">
+          <h2>About this room</h2>
+          <dl class="room-detail__facts">
+            <div>
+              <dt>Location</dt>
+              <dd>{{ r.location }}</dd>
+            </div>
+            <div>
+              <dt>Capacity</dt>
+              <dd>{{ r.capacity }} people</dd>
+            </div>
+          </dl>
 
-        @if (availabilityChecking()) {
-          <p>Checking…</p>
-        } @else if (availabilityError(); as error) {
-          <p class="availability-error">{{ error }}</p>
-        } @else if (availabilityResult(); as result) {
-          @if (result.isAvailable) {
-            <p class="available">This room is available for the selected time.</p>
+          <h2 class="room-detail__amenities-title">Amenities</h2>
+          @if (r.facilities.length > 0) {
+            <div class="room-detail__amenities">
+              @for (facility of r.facilities; track facility) {
+                <span class="amenity"><span class="amenity__icon">{{ facilityIcon(facility) }}</span>{{ facility }}</span>
+              }
+            </div>
           } @else {
-            <p class="unavailable">
-              Not available — it conflicts with a booking from {{ result.conflict!.startTime }} to {{ result.conflict!.endTime }}.
-            </p>
+            <p class="empty-state">No amenities listed.</p>
           }
-        }
-      </section>
+        </section>
 
-      <section class="booking-form card">
-        <h2>Book this room</h2>
+        <section class="availability-check card">
+          <h2 class="step-title">
+            <span class="step-title__num"><span>1</span></span>
+            Check availability
+          </h2>
+          <form (ngSubmit)="checkAvailability()">
+            <label>
+              Date
+              <input type="date" name="date" [(ngModel)]="availabilityDate" required />
+            </label>
+            <label>
+              Start time
+              <input type="time" name="startTime" [(ngModel)]="availabilityStartTime" required />
+            </label>
+            <label>
+              End time
+              <input type="time" name="endTime" [(ngModel)]="availabilityEndTime" required />
+            </label>
+            <button type="submit">Check availability</button>
+          </form>
+
+          @if (availabilityChecking()) {
+            <p>Checking…</p>
+          } @else if (availabilityError(); as error) {
+            <p class="availability-error">{{ error }}</p>
+          } @else if (availabilityResult(); as result) {
+            @if (result.isAvailable) {
+              <p class="available">✅ This room is available for the selected time.</p>
+            } @else {
+              <p class="unavailable">
+                Not available — it conflicts with a booking from
+                {{ formatBookingTimeRange(result.conflict!.startTime, result.conflict!.endTime) }}.
+              </p>
+            }
+          }
+        </section>
+      </div>
+
+      <section class="booking-form card sticky-box">
+        <h2 class="step-title">
+          <span class="step-title__num"><span>2</span></span>
+          Reserve this room
+        </h2>
         <form (ngSubmit)="submitBooking()" novalidate>
           <label>
             Your name
@@ -86,7 +110,7 @@
             Booking end time
             <input type="time" name="bookingEndTime" [(ngModel)]="bookingEndTime" required />
           </label>
-          <button type="submit">Book room</button>
+          <button type="submit">Book this room →</button>
         </form>
 
         @if (bookingSubmitting()) {
@@ -95,16 +119,16 @@
           <p class="booking-error">{{ error }}</p>
         } @else if (bookingConflict(); as conflict) {
           <p class="booking-conflict">
-            This room is already booked from {{ conflict.startTime }} to {{ conflict.endTime }} — please choose a different time.
+            This room is already booked from {{ formatBookingTimeRange(conflict.startTime, conflict.endTime) }} — please
+            choose a different time.
           </p>
         } @else if (bookingConfirmation(); as confirmation) {
           <p class="booking-confirmation">
-            Booked! {{ confirmation.purpose }} from {{ confirmation.startTime }} to {{ confirmation.endTime }}.
+            🎉 Booked! {{ confirmation.purpose }} on {{ formatBookingDate(confirmation.startTime) }},
+            {{ formatBookingTimeRange(confirmation.startTime, confirmation.endTime) }}.
           </p>
         }
       </section>
     </div>
-
-    <a routerLink="/rooms">← Back to room list</a>
   }
 </section>

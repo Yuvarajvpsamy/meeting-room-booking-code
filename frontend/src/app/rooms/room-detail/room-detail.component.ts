@@ -5,6 +5,7 @@ import { RoomsService } from '../rooms.service';
 import { AvailabilityResult, Room } from '../room.model';
 import { BookingsService } from '../../bookings/bookings.service';
 import { Booking, BookingConflict, BookingConflictError } from '../../bookings/booking.model';
+import { formatBookingDate, formatBookingTimeRange } from '../../shared/datetime-format';
 
 @Component({
   selector: 'app-room-detail',
@@ -119,4 +120,22 @@ export class RoomDetailComponent {
         },
       });
   }
+
+  /** Presentational only: maps a facility name to a leading icon for its chip. */
+  protected facilityIcon(facility: string): string {
+    const key = facility.toLowerCase();
+    if (key.includes('video')) {
+      return '🎥';
+    }
+    if (key.includes('whiteboard')) {
+      return '📝';
+    }
+    if (key.includes('display')) {
+      return '🖥️';
+    }
+    return '✨';
+  }
+
+  protected readonly formatBookingDate = formatBookingDate;
+  protected readonly formatBookingTimeRange = formatBookingTimeRange;
 }

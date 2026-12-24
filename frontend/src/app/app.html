@@ -1,12 +1,19 @@
 <header class="site-header">
   <div class="site-header__inner">
-    <h1>
+    <a routerLink="/rooms" class="site-header__brand">
       <span class="site-header__mark">🗓️</span>
-      Meeting Room Booking
-    </h1>
+      <span class="site-header__wordmark">
+        RoomStay
+        <small>Meeting Room Booking</small>
+      </span>
+    </a>
     <nav>
-      <a routerLink="/rooms" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: false }">Rooms</a>
-      <a routerLink="/my-bookings" routerLinkActive="is-active">My Bookings</a>
+      <a routerLink="/rooms" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: false }">
+        <span class="site-header__nav-icon">🏢</span> Rooms
+      </a>
+      <a routerLink="/my-bookings" routerLinkActive="is-active">
+        <span class="site-header__nav-icon">🧾</span> My Bookings
+      </a>
     </nav>
   </div>
 </header>

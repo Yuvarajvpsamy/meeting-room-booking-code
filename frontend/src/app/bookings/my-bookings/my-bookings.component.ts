@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookingsService } from '../bookings.service';
 import { BookingSummary } from '../booking.model';
+import { formatBookingDate, formatBookingTimeRange } from '../../shared/datetime-format';
 
 @Component({
   selector: 'app-my-bookings',
@@ -62,4 +63,7 @@ export class MyBookingsComponent {
       },
     });
   }
+
+  protected readonly formatBookingDate = formatBookingDate;
+  protected readonly formatBookingTimeRange = formatBookingTimeRange;
 }

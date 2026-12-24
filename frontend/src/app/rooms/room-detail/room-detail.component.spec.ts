@@ -118,7 +118,7 @@ describe('RoomDetailComponent', () => {
 
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Not available');
-    expect(text).toContain('2026-01-10T09:00:00');
+    expect(text).toContain('9:00 AM – 10:00 AM');
   });
 
   it('surfaces the backend validation message as a user-facing error', async () => {
@@ -213,7 +213,7 @@ describe('RoomDetailComponent', () => {
 
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('already booked');
-    expect(text).toContain('2026-01-10T09:00:00');
+    expect(text).toContain('9:00 AM – 10:00 AM');
   });
 
   it('shows a validation message as a user-facing error on a 400 response', async () => {

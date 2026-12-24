@@ -1,18 +1,25 @@
-/* Global design system for the Meeting Room Booking app. */
+/* Global design system for the Meeting Room Booking app.
+   Styled after consumer travel/booking sites (hero search bar, photo-style
+   cards, pill buttons, sticky reserve box) while staying a frontend-only
+   presentational layer — no API or data-model changes. */
 
 :root {
-  --color-bg: #f5f6fb;
+  --color-bg: #f6f4f8;
   --color-surface: #ffffff;
-  --color-surface-muted: #f8f9fc;
-  --color-border: #e3e6ee;
-  --color-text: #1c2030;
-  --color-text-muted: #6b7280;
-  --color-text-faint: #9299a8;
+  --color-surface-muted: #f9f7fb;
+  --color-border: #e8e3ee;
+  --color-text: #1c1a24;
+  --color-text-muted: #6b6676;
+  --color-text-faint: #9992a3;
 
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c;
   --color-primary-contrast: #ffffff;
-  --color-primary-soft: #eef2ff;
+  --color-primary-soft: #fde8ed;
+
+  --color-brand-2: #fb7185;
+
+  --hero-gradient: linear-gradient(120deg, #e11d48 0%, #be123c 45%, #7c3aed 100%);
 
   --color-success-bg: #ecfdf5;
   --color-success-border: #a7e8c6;
@@ -38,12 +45,23 @@
   --accent-rose: #e11d48;
   --accent-rose-soft: #ffe4e9;
 
-  --radius-sm: 7px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(20, 24, 40, 0.06);
-  --shadow-md: 0 6px 16px rgba(20, 24, 40, 0.08);
+  --shadow-sm: 0 1px 2px rgba(30, 20, 40, 0.07);
+  --shadow-md: 0 10px 24px rgba(30, 20, 40, 0.10);
+  --shadow-lg: 0 20px 45px rgba(30, 20, 40, 0.16);
+
+  /* Cycled "photo" banner gradients for room/booking cards — stand in for
+     real photography since the data model has no image field. */
+  --photo-1: linear-gradient(135deg, #7c3aed 0%, #e11d48 100%);
+  --photo-2: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+  --photo-3: linear-gradient(135deg, #0d9488 0%, #84cc16 100%);
+  --photo-4: linear-gradient(135deg, #c2730a 0%, #e11d48 100%);
+  --photo-5: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
 
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
@@ -54,18 +72,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #15171f;
-    --color-surface: #1d1f2a;
-    --color-surface-muted: #23252f;
-    --color-border: #2e3140;
-    --color-text: #eceef4;
-    --color-text-muted: #a3a8b8;
-    --color-text-faint: #767c8c;
+    --color-bg: #17141b;
+    --color-surface: #211d29;
+    --color-surface-muted: #272230;
+    --color-border: #37303f;
+    --color-text: #f2eef6;
+    --color-text-muted: #ab9db8;
+    --color-text-faint: #7d7188;
 
-    --color-primary: #818cf8;
-    --color-primary-hover: #a5b0fb;
-    --color-primary-contrast: #15171f;
-    --color-primary-soft: #262a42;
+    --color-primary: #fb7185;
+    --color-primary-hover: #fda4af;
+    --color-primary-contrast: #1c1125;
+    --color-primary-soft: #3a2230;
+
+    --color-brand-2: #e11d48;
+    --hero-gradient: linear-gradient(120deg, #9d174d 0%, #831843 45%, #4c1d95 100%);
 
     --color-success-bg: #0f2a20;
     --color-success-border: #1f5c43;
@@ -91,7 +112,14 @@
     --accent-rose-soft: #3a1620;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
+
+    --photo-1: linear-gradient(135deg, #5b21b6 0%, #9f1239 100%);
+    --photo-2: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+    --photo-3: linear-gradient(135deg, #0f766e 0%, #3f6212 100%);
+    --photo-4: linear-gradient(135deg, #92400e 0%, #9f1239 100%);
+    --photo-5: linear-gradient(135deg, #9f1239 0%, #5b21b6 100%);
 
     color-scheme: dark;
   }
@@ -176,8 +204,8 @@ textarea {
   color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.7rem;
   min-width: 8.5rem;
   transition:
     border-color 0.15s ease,
@@ -205,13 +233,13 @@ input[type='number'] {
 button {
   font: inherit;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   border: 1px solid var(--color-primary);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
-  border-radius: var(--radius-sm);
-  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.3rem;
   transition:
     background 0.15s ease,
     transform 0.05s ease,
@@ -288,32 +316,20 @@ button + button:hover {
   gap: 1rem;
 }
 
-.page-head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.page-head__subtitle {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.88rem;
-}
-
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  padding: 0.9rem 1.1rem;
+  padding: 1.1rem 1.3rem;
 }
 
 .toolbar {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 0.75rem 1rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 0.9rem 1.1rem;
 }
 
 .badge {
@@ -353,4 +369,181 @@ button + button:hover {
 .badge:nth-of-type(5n+5) {
   background: var(--accent-rose-soft);
   color: var(--accent-rose);
+}
+
+/* Travel/booking-site styling: hero banners, amenity chips, photo-style
+   banners and a sticky "reserve" box, shared across pages. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 2.4rem 2rem 3.4rem;
+  background: var(--hero-gradient);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.35rem;
+  color: #fff;
+}
+
+.hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+  max-width: 34rem;
+}
+
+.search-bar {
+  position: relative;
+  z-index: 1;
+  margin: -2.4rem 0 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1.2rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.search-bar label {
+  flex: 1;
+  min-width: 9rem;
+}
+
+.search-bar input {
+  width: 100%;
+}
+
+.search-bar button {
+  padding: 0.55rem 1.6rem;
+}
+
+/* Cycled gradient "photo" banner used in place of real room photography. */
+.photo-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7rem;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  font-size: 2.2rem;
+  overflow: hidden;
+}
+
+.photo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.18), transparent 60%);
+}
+
+.photo-banner--1 { background: var(--photo-1); }
+.photo-banner--2 { background: var(--photo-2); }
+.photo-banner--3 { background: var(--photo-3); }
+.photo-banner--4 { background: var(--photo-4); }
+.photo-banner--5 { background: var(--photo-5); }
+
+.pill-tag {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-tag--top-right {
+  top: 0.55rem;
+  right: 0.55rem;
+}
+
+.pill-tag--top-left {
+  top: 0.55rem;
+  left: 0.55rem;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+/* Inline (non-positioned) status badge, e.g. in a bookings list. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.status-pill--confirmed {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+/* Amenity / facility chip with a leading icon, as on hotel listing pages. */
+.amenity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.amenity__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.sticky-box {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.step-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.step-title__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.step-title__num span {
+  color: var(--color-surface);
 }

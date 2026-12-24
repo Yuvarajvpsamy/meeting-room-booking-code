@@ -1,9 +1,22 @@
-.room-detail__header h1 {
-  margin-bottom: 0.6rem;
+.back-link {
+  font-weight: 600;
+  font-size: 0.85rem;
+  align-self: flex-start;
+}
+
+.room-detail__hero {
+  position: relative;
+  padding-top: 2.2rem;
+}
+
+.room-detail__hero .pill-tag--top-left {
+  position: absolute;
+  top: 1rem;
+  left: 1.3rem;
 }
 
 .room-detail__facts {
-  margin: 0;
+  margin: 0 0 0.9rem;
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
@@ -28,11 +41,35 @@
   }
 }
 
+.room-detail__amenities-title {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.room-detail__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .room-detail__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.1rem;
   align-items: start;
+
+  @media (max-width: 55rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.room-detail__about {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
 }
 
 .availability-check,
@@ -44,7 +81,7 @@
   border-top-color: var(--accent-teal);
 }
 
-.availability-check h2 {
+.availability-check .step-title__num {
   color: var(--accent-teal);
 }
 
@@ -58,11 +95,11 @@
 }
 
 .booking-form {
-  border-top-color: var(--accent-violet);
+  border-top-color: var(--color-primary);
 }
 
-.booking-form h2 {
-  color: var(--accent-violet);
+.booking-form .step-title__num {
+  color: var(--color-primary);
 }
 
 .availability-check form,
@@ -81,7 +118,7 @@
   }
 
   button {
-    align-self: flex-start;
+    align-self: stretch;
   }
 }
 
