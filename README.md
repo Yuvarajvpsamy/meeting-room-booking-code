@@ -63,7 +63,7 @@ docker compose up --build
 
 `backend/Dockerfile` publishes a Release build on the `net11.0` ASP.NET Core runtime image; `frontend/Dockerfile` builds the Angular app and serves the static output via nginx, with `frontend/nginx.conf` handling the SPA fallback route and the API proxy.
 
-**Deployment evidence note:** `docker-compose.yml` validates cleanly (`docker compose config` — pure YAML/schema check, no daemon required), but the actual image build could not be verified in the session that authored this repo, since the Docker daemon wasn't running there and starting it (a GUI app) wasn't reliably possible from that automated environment. Before relying on the Docker path, run `docker compose up --build` once locally and confirm both services come up and the app works end to end the same way the native run (below) already has.
+**Verified 2026-12-24:** `docker compose up --build` builds both images cleanly and brings up both containers (`backend` on `:8080`, `frontend` on `:4200`). Confirmed end to end: `GET http://localhost:8080/api/rooms` returns the 5 seeded rooms directly from the backend container, `GET http://localhost:4200/api/rooms` returns the same via the nginx proxy, and the UI at `http://localhost:4200/rooms` renders and is fully interactive against the dockerized backend.
 
 ## Verified test run (native, no Docker)
 
